@@ -8,6 +8,7 @@ import java.util.Map;
 
 @Service
 public class UnderwritingAgent {
+private static final Logger log = LoggerFactory.getLogger(UnderwritingAgent.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(
@@ -18,6 +19,9 @@ public class UnderwritingAgent {
 
     public UnderwritingAgent(
             CustomerService customerService) {
+			log.debug(">>> Entering UnderwritingAgent(customerService={})", customerService);
+			log.debug("<<< Exiting UnderwritingAgent(customerService={})", customerService);
+			log.debug("UnderwritingAgent(customerService={}): customerService → {}", customerService, customerService);
 
         this.customerService = customerService;
     }
@@ -25,6 +29,7 @@ public class UnderwritingAgent {
     public String underwrite(
             String customerId,
             double loanAmount) {
+			log.debug(">>> Entering underwrite(customerId={},loanAmount={})", customerId, loanAmount);
 
         logger.info(
                 "Starting AI underwriting for customer {}",
@@ -59,6 +64,7 @@ public class UnderwritingAgent {
                 decision
         );
 
+		log.debug("<<< Exiting underwrite(customerId={},loanAmount={})", customerId, loanAmount);
         return "AI DECISION: " + decision;
     }
 }

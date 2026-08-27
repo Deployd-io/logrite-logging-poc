@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class AuthService {
+private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(AuthService.class);
@@ -14,6 +15,7 @@ public class AuthService {
     public User login(
             String username,
             String password) {
+			log.debug(">>> Entering login(username={},password=<redacted>)", username);
 
         logger.info(
                 "Login attempt for user {}",
@@ -40,6 +42,8 @@ public class AuthService {
                 username
         );
 
+		log.warn("Throwing RuntimeException from login(username={},password=<redacted>)", username);
+		log.debug("<<< Exiting login(username={},password=<redacted>)", username);
         throw new RuntimeException(
                 "Invalid username or password"
         );
