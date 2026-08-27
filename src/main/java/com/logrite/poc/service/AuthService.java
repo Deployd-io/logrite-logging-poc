@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class AuthService {
+private static final Logger log = LoggerFactory.getLogger(AuthService.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(AuthService.class);
@@ -28,6 +29,8 @@ public class AuthService {
                     username
             );
 
+			log.info("login(username,password)={},<redacted>: SOC2-AUDIT [CC6.1]: Authentication operation completed for user {}", username, username);
+			log.warn("login(username,password)={},<redacted>: SOC2-AUDIT [CC6.1]: Password reset operation performed for user {}", username, username);
             return new User(
                     "U100",
                     username,
@@ -39,6 +42,7 @@ public class AuthService {
                 "Authentication failed for user {}",
                 username
         );
+		log.warn("login(username,password)={},<redacted>: SOC2-AUDIT [CC7.3]: Security incident detected", username);
 
         throw new RuntimeException(
                 "Invalid username or password"

@@ -9,6 +9,7 @@ import java.util.Map;
 
 @Service
 public class CustomerService {
+private static final Logger log = LoggerFactory.getLogger(CustomerService.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(CustomerService.class);
@@ -49,6 +50,7 @@ public class CustomerService {
                 125000
         );
 
+		log.warn("getCustomer(customerId)={}): SOC2-AUDIT [CC6.1]: Password reset operation performed", customerId);
         return customer;
     }
 }
