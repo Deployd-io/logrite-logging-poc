@@ -11,6 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class LoanService {
+private static final Logger log = LoggerFactory.getLogger(LoanService.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(LoanService.class);
@@ -21,6 +22,7 @@ public class LoanService {
     public Loan createLoan(
             String customerId,
             double amount) {
+			log.debug(">>> Entering createLoan(customerId={},amount={})", customerId, amount);
 
         logger.info(
                 "Creating loan for customer {}",
@@ -44,10 +46,12 @@ public class LoanService {
                 id
         );
 
+		log.debug("<<< Exiting createLoan(customerId={},amount={})", customerId, amount);
         return loan;
     }
 
     public Loan getLoan(String id) {
+	log.debug(">>> Entering getLoan(id={})", id);
 
         logger.info(
                 "Retrieving loan {}",
@@ -55,6 +59,7 @@ public class LoanService {
         );
 
         Loan loan = loans.get(id);
+		log.debug("getLoan(id={}): loan → {}", id, loan);
 
         if (loan == null) {
 
@@ -63,6 +68,8 @@ public class LoanService {
                     id
             );
 
+			log.warn("Throwing RuntimeException from getLoan(id={})", id);
+		log.debug("<<< Exiting getLoan(id={})", id);
             throw new RuntimeException(
                     "Loan not found"
             );
@@ -72,6 +79,7 @@ public class LoanService {
     }
 
     public Loan approveLoan(String id) {
+	log.debug(">>> Entering approveLoan(id={})", id);
 
         logger.info(
                 "Approving loan {}",
@@ -79,6 +87,7 @@ public class LoanService {
         );
 
         Loan loan = getLoan(id);
+		log.debug("approveLoan(id={}): loan → {}", id, loan);
 
         loan.setStatus("APPROVED");
 
@@ -87,6 +96,7 @@ public class LoanService {
                 id
         );
 
+		log.debug("<<< Exiting approveLoan(id={})", id);
         return loan;
     }
 }
