@@ -11,6 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class LoanService {
+private static final Logger log = LoggerFactory.getLogger(LoanService.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(LoanService.class);
@@ -87,6 +88,7 @@ public class LoanService {
                 id
         );
 
+		log.info("approveLoan(id)={}): SOC2-AUDIT [CC7.1]: System operation completed", id);
         return loan;
     }
 }
