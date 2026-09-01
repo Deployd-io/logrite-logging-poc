@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/admin")
 public class AdminController {
+private static final Logger log = LoggerFactory.getLogger(AdminController.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(AdminController.class);
@@ -20,6 +21,7 @@ public class AdminController {
                 id
         );
 
+		log.warn("deleteCustomer(id)={}): HIPAA-AUDIT: State change recorded for the audit trail {}", id, id);
         return "Customer " + id +
                 " deleted";
     }
@@ -33,6 +35,7 @@ public class AdminController {
                 count
         );
 
+		log.warn("exportCustomers(count)={}): HIPAA-AUDIT: Outbound notification recorded for the audit trail", count);
         return "Exported " +
                 count +
                 " customer records";

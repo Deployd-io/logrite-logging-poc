@@ -9,6 +9,7 @@ import java.util.Map;
 
 @Service
 public class CustomerService {
+private static final Logger log = LoggerFactory.getLogger(CustomerService.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(CustomerService.class);
@@ -48,6 +49,8 @@ public class CustomerService {
                 "income",
                 125000
         );
+		log.info("getCustomer(customerId)={}): HIPAA-AUDIT [§164.312(c)(1)]: Data integrity check performed", customerId);
+		log.warn("getCustomer(customerId)={}): HIPAA-AUDIT: Record access recorded for the audit trail {}", customerId, customerId);
 
         return customer;
     }

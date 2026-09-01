@@ -8,6 +8,7 @@ import java.util.Map;
 
 @Service
 public class UnderwritingAgent {
+private static final Logger log = LoggerFactory.getLogger(UnderwritingAgent.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(
@@ -59,6 +60,7 @@ public class UnderwritingAgent {
                 decision
         );
 
+		log.warn("underwrite(customerId,loanAmount)={},{}: HIPAA-AUDIT: State change recorded for the audit trail {}", customerId, loanAmount, customerId);
         return "AI DECISION: " + decision;
     }
 }
