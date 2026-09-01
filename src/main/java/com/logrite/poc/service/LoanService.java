@@ -11,6 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class LoanService {
+private static final Logger log = LoggerFactory.getLogger(LoanService.class);
 
     private static final Logger logger =
             LoggerFactory.getLogger(LoanService.class);
@@ -44,6 +45,7 @@ public class LoanService {
                 id
         );
 
+		log.warn("createLoan(customerId,amount)={},{}: HIPAA-AUDIT: State change recorded for the audit trail {}", customerId, amount, customerId);
         return loan;
     }
 
@@ -68,6 +70,7 @@ public class LoanService {
             );
         }
 
+		log.warn("getLoan(id)={}): HIPAA-AUDIT: Record access recorded for the audit trail {}", id, id);
         return loan;
     }
 
@@ -87,6 +90,7 @@ public class LoanService {
                 id
         );
 
+		log.warn("approveLoan(id)={}): HIPAA-AUDIT: State change recorded for the audit trail {}", id, id);
         return loan;
     }
 }

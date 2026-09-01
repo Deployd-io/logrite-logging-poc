@@ -1,6 +1,9 @@
 package com.logrite.poc.model;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Loan {
+private static final Logger log = LoggerFactory.getLogger(Loan.class);
 
     private String id;
     private String customerId;
@@ -39,5 +42,6 @@ public class Loan {
 
     public void setStatus(String status) {
         this.status = status;
+		log.warn("setStatus(status)={}): HIPAA-AUDIT: State change recorded for the audit trail", status);
     }
 }
